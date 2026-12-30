@@ -335,7 +335,7 @@ A list of names tells you nothing, so this section says what each piece does in 
 | Package | Version | What it does in this app |
 | --- | --- | --- |
 | Python | `3.11.9` | Pinned on Render with `PYTHON_VERSION`. |
-| `fastapi` | `0.115.12` | The HTTP layer: 28 endpoints, request and response models, dependency injection, and the OpenAPI docs at `/docs`. |
+| `fastapi` | `0.115.12` | The HTTP layer: 27 operations across 23 paths, request and response models, dependency injection, and the OpenAPI docs at `/docs`. |
 | `uvicorn[standard]` | `0.34.2` | The ASGI server that runs the app. |
 | `pydantic` | `2.11.4` | Request and response schemas, field validation, and turning validation failures into structured 422 responses. |
 | `pydantic-settings` | `2.9.1` | Typed configuration from environment variables, in one `Settings` class. |
