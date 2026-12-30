@@ -136,7 +136,9 @@ Checked against the live deployment, not against configuration:
 - `GET /health` → `{"status":"ok","service":"AgentOps Desk AI","version":"1.0.0","ai_provider":"demo","environment":"production"}`
 - `GET /ready` → `{"status":"ready","database":"connected","langgraph_checkpointer":"sql_persistent"}`
 - Through the Vercel domain, `POST /api/proxy/api/v1/demo/session` created a sandbox workspace and returned a session and CSRF token (0.63 s on a warm instance).
-- Through the Vercel domain, `POST /api/proxy/api/v1/tickets` created a ticket (HTTP 201, `TKT-1008`), and `GET /api/proxy/api/v1/tickets` then returned it in the list — a write that survived a read, on Postgres.
+- Through the Vercel domain, `POST /api/proxy/api/v1/tickets` created a ticket (HTTP 201, `TKT-1008`), and `GET /api/proxy/api/v1/tickets` then returned it in the list — a write that survived a read.
+- The same ticket was still there after a full service restart, which is what proves the data is in Postgres rather than on the instance's ephemeral disk.
+- Warm reads through the Vercel domain measured 0.27–0.34 s; a session call measured 0.63 s.
 - The demo UI at https://agentops-desk-ai.vercel.app/demo loads the overview with live database counts, charts and the sandbox banner.
 
 ## Measured evaluation results (`v1.0` deterministic benchmark)
